@@ -8,7 +8,7 @@
 
 import pytest
 import allure
-from login_page_locators import LoginPageLocators
+from tests_ui_demo.login_page_locators import LoginPageLocators
 from page.registration_page import RegistrationPage
 
 
