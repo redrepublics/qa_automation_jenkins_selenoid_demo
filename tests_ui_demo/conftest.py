@@ -1,12 +1,12 @@
-
 import os
-
 import allure
 import pytest
 
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+
 from utils import attach
 
 
@@ -18,10 +18,20 @@ class AuthData:
     cart_cont = "$29.99"
 
 
-@pytest.fixture
+@pytest.fixture(scope='function')
 def driver():
-    options = webdriver.ChromeOptions()
-    options.add_argument("--window-size=1920,1080")
+    options = Options()
+
+    selenoid_capabilities = {
+        "browserName": "chrome",
+        "browserVersion": "151.0",
+        "selenoid:options": {
+            "enableVNC": True,
+            "enableVideo": True
+        }
+    }
+
+    options.capabilities.update(selenoid_capabilities)
 
     selenoid_url = os.getenv(
         "SELENOID_URL",
@@ -34,10 +44,15 @@ def driver():
     )
 
     yield browser
-    with allure.step('Закрываем браузер и собираем информацию'):
-        attach.add_screenshot(browser)
-        attach.add_console_logs(browser)
-        attach.add_page_source(browser)
+
+    try:
+        with allure.step('Собираем информацию и закрываем браузер'):
+            attach.add_screenshot(browser)
+            attach.add_page_source(browser)
+            attach.add_console_logs(browser)
+            attach.add_video(browser)
+
+    finally:
         browser.quit()
 
 
