@@ -1,4 +1,3 @@
-import os
 import allure
 import pytest
 
@@ -21,10 +20,10 @@ class AuthData:
 @pytest.fixture(scope='function')
 def driver():
     options = Options()
+    options.add_argument("--window-size=1920,1080")
 
     selenoid_capabilities = {
         "browserName": "chrome",
-        "browserVersion": "151.0",
         "selenoid:options": {
             "enableVNC": True,
             "enableVideo": True
@@ -33,13 +32,8 @@ def driver():
 
     options.capabilities.update(selenoid_capabilities)
 
-    selenoid_url = os.getenv(
-        "SELENOID_URL",
-        "https://user1:1234@selenoid.qa.guru/wd/hub"
-    )
-
     browser = webdriver.Remote(
-        command_executor=selenoid_url,
+        command_executor="https://user1:1234@selenoid.qa.guru/wd/hub",
         options=options
     )
 
