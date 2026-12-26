@@ -1,5 +1,7 @@
 
 import os
+
+import allure
 import pytest
 
 from selenium import webdriver
@@ -32,8 +34,11 @@ def driver():
     )
 
     yield browser
-    attach.add_screenshot(browser)
-    browser.quit()
+    with allure.step('Закрываем браузер и собираем информацию'):
+        attach.add_screenshot(browser)
+        attach.add_console_logs(browser)
+        attach.add_page_source(browser)
+        browser.quit()
 
 
 class BasePage:
