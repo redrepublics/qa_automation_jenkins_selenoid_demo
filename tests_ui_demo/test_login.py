@@ -9,7 +9,6 @@
 import pytest
 import allure
 from login_page_locators import LoginPageLocators
-from conftest import BasePage, AuthData
 from page.registration_page import RegistrationPage
 
 
