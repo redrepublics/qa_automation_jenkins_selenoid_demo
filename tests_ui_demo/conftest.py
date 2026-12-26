@@ -20,18 +20,17 @@ def driver():
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1920,1080")
 
-    selenoid_url = os.getenv("SELENOID_URL")
+    selenoid_url = os.getenv(
+        "SELENOID_URL",
+        "https://user1:1234@selenoid.qa.guru/wd/hub"
+    )
 
-    if selenoid_url:
-        browser = webdriver.Remote(
-            command_executor=selenoid_url,
-            options=options
-        )
-    else:
-        browser = webdriver.Chrome(options=options)
+    browser = webdriver.Remote(
+        command_executor=selenoid_url,
+        options=options
+    )
 
     yield browser
-
     browser.quit()
 
 
