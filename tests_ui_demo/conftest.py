@@ -5,6 +5,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from utils import attach
 
 
 class AuthData:
@@ -31,6 +32,7 @@ def driver():
     )
 
     yield browser
+    attach.add_screenshot(browser)
     browser.quit()
 
 
